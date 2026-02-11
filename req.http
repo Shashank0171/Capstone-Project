@@ -1,0 +1,149 @@
+###User register
+POST http://localhost:4000/user-api/users
+Content-Type: application/json
+
+{
+"firstName":"ramu",
+"lastName":"reddy",
+"email":"rama@gamil.com",
+"password":"rama@20050",
+"profileImageUrl":"http://examples.com/avatars/user.png"
+}
+
+###User login
+POST http://localhost:4000/common-api/login
+Content-Type: application/json
+
+{
+    "email":"rama@gamil.com",
+    "password":"ramu@5000"
+}
+
+
+
+###Get the article by userID
+GET http://localhost:4000/user-api/articles/6989669c84f9a09ce3566085
+
+
+
+###user comments
+POST http://localhost:4000/user-api/articles/comment
+Content-Type: application/json
+
+{
+  "user": "6989669c84f9a09ce3566085",
+  "articleId": "698977106e2109eefc2a2999",
+  "comment": "Very good"
+}
+
+
+###logout
+GET http://localhost:4000/common-api/logout
+
+
+
+
+
+
+
+
+
+
+
+###Author register
+POST http://localhost:4000/author-api/users
+Content-Type: application/json
+
+{
+"firstName":"Abhilash",
+"lastName":"rao",
+"email":"abhilash@gamil.com",
+"password":"Abhilash@1020",
+"profileImageUrl":"http://example.com/avatars/author.png"
+}
+
+###Author login
+POST http://localhost:4000/common-api/login
+Content-Type: application/json
+
+{
+    "email":"abhilash@gamil.com",
+    "password":"Abhilash@1020"
+}
+
+
+###Create the article
+POST http://localhost:4000/author-api/articles
+Content-Type: application/json
+
+{
+    "author":"698a94cbd70ad49705aa4e2f",
+    "title":"test3 article",
+    "category":"maths and english",
+    "content":"This is the article from test3 article"
+}
+
+
+
+###Get the article
+GET http://localhost:4000/author-api/articles/69896b773e033997d45b2d58
+
+
+###Update article(Author)
+PUT http://localhost:4000/author-api/articles
+Content-Type: application/json
+
+{
+    "author":"69896b773e033997d45b2d58",
+    "articleId":"698977106e2109eefc2a2999",
+    "title":"test2 article",
+    "category":"programming",
+    "content":"This is the article from test2 article"
+}
+
+
+###Update article(Author)
+PUT http://localhost:4000/author-api/articles/delete
+Content-Type: application/json
+
+{
+    "authorId": "69896b773e033997d45b2d58",
+    "articleId": "698977106e2109eefc2a2999"
+}
+
+
+
+
+
+
+###Get the article 
+GET http://localhost:4000/admin-api/articles
+
+
+###block the user
+put http://localhost:4000/admin-api/block-user
+Content-Type: application/json
+
+{
+    "userId":"6989669c84f9a09ce3566085"
+}
+
+
+###unblock the user
+put http://localhost:4000/admin-api/block-user
+Content-Type: application/json
+
+{
+    "userId":"698ac625b70abefd01ef3f91"
+}
+
+
+###change password
+PUT http://localhost:4000/common-api/change-password
+Content-Type: application/json
+
+{
+    "email":"rama@gamil.com",
+    "currentPassword":"rama@20050",
+    "newPassword":"ramu@5000"
+}
